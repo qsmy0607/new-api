@@ -269,7 +269,7 @@ it('uses the shared log toolbar and opens details in a keyboard-accessible dialo
     },
   })
   renderViewer()
-  expect(screen.getByRole('button', { name: 'Date Range' })).toBeVisible()
+  expect(screen.getByRole('group', { name: 'Date Range' })).toBeVisible()
   expect(screen.getByRole('button', { name: 'Search' })).toBeVisible()
   expect(
     await screen.findByRole('button', { name: 'Go to next page' })
@@ -445,11 +445,10 @@ it('filters own access history by result, generation and time and resets paginat
   await user.click(
     await screen.findByRole('option', { name: 'Historical tokens' })
   )
-  await user.click(screen.getByRole('button', { name: 'Date Range' }))
-  fireEvent.change(screen.getByLabelText('Start Time'), {
-    target: { value: '2026-09-01T12:00' },
-  })
-  await user.click(screen.getByRole('button', { name: 'Confirm' }))
+  await user.click(
+    screen.getByRole('button', { name: 'Start Time: Select date' })
+  )
+  await user.click(screen.getByRole('button', { name: 'Yesterday' }))
   await waitFor(() =>
     expect(get).toHaveBeenLastCalledWith('/api/audit/self', {
       params: expect.objectContaining({

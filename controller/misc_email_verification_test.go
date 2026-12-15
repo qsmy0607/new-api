@@ -15,6 +15,11 @@ import (
 func TestSendEmailVerificationLocalizesEmailRestrictionErrors(t *testing.T) {
 	require.NoError(t, appI18n.Init())
 
+	r, p, e := common.RegisterEnabled, common.PasswordRegisterEnabled, common.EmailVerificationEnabled
+	common.RegisterEnabled, common.PasswordRegisterEnabled, common.EmailVerificationEnabled = true, true, true
+	t.Cleanup(func() {
+		common.RegisterEnabled, common.PasswordRegisterEnabled, common.EmailVerificationEnabled = r, p, e
+	})
 	originalDomainRestriction := common.EmailDomainRestrictionEnabled
 	originalAliasRestriction := common.EmailAliasRestrictionEnabled
 	originalWhitelist := common.EmailDomainWhitelist
