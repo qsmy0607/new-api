@@ -391,7 +391,7 @@ export function CustomDateTimeRangePicker(
                 ['previousMonth', 'Last month'],
                 ['previousDayToDate', 'Previous day to date'],
                 ['yesterday', 'Yesterday'],
-                ['thisMonth', 'This month'],
+                ['thisMonth', 'Current month'],
                 ['previousMonthToDate', 'Previous month to date'],
                 ['last30Days', '30 days'],
                 ['last3Months', '3 months'],
